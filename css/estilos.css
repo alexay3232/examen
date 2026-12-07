@@ -1,0 +1,907 @@
+/* PASO 1. El ancho incluye padding y borde: facilita calcular tamaños. */
+* {
+  box-sizing: border-box;
+}
+
+/* PASO 2. Estilos generales que heredan los textos. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #1c2d22;
+  background: #f4f8f4;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: #1c2d22;
+}
+
+h1 {
+  font-size: 2.7rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  color: #1c2d22;
+}
+
+a {
+  color: #2f943c;
+  text-underline-offset: 4px;
+}
+
+/* El foco visible permite recorrer la web con el teclado. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #16a34a;
+  outline-offset: 4px;
+}
+
+/* PASO 3. Nunca estirar una imagen más allá de su contenedor. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contenedor {
+  width: 92%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.seccion {
+  padding: 3.5rem 0;
+}
+
+.fondo {
+  background: #e5f0e5;
+}
+
+.etiqueta {
+  font-weight: bold;
+  color: #2f943c;
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.nota {
+  font-size: .9rem;
+  color: #4a5d51;
+}
+
+/* PASO 4. Flexbox alinea logo y navegación. */
+.cabecera {
+  background: white;
+  border-bottom: 1px solid #cce2cc;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 18px #1c2d2215;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #1c2d22;
+}
+
+.controles-accesibilidad {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a,
+summary {
+  display: block;
+  padding: .65rem .8rem;
+  color: #2f943c;
+  cursor: pointer;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+.menu a:hover,
+summary:hover {
+  background: #d8ebd8;
+  border-radius: .4rem;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: 130px;
+}
+
+/* PASO 5. Submenú desplegable */
+.desplegable {
+  position: relative;
+}
+
+summary {
+  list-style: revert;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 230px;
+  padding: .5rem;
+  margin: .3rem 0 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #b8d4b8;
+  border-radius: .5rem;
+  box-shadow: 0 8px 20px #1c2d2220;
+  z-index: 10;
+}
+
+.submenu a {
+  color: #2f943c;
+}
+
+/* PASO 6. Grillas y columnas */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.dos-columnas>* {
+  min-width: 0;
+}
+
+.hero {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2rem .8rem 2.5rem 1rem;
+}
+
+/* Botones y elementos generales */
+.boton {
+  display: inline-block;
+  padding: .8rem 1.1rem;
+  background: #2f943c;
+  color: white;
+  border: 0;
+  border-radius: .45rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #247230;
+}
+
+.boton-secundario {
+  display: inline-block;
+  padding: .55rem .9rem;
+  background: white;
+  color: #1c2d22;
+  border: 1px solid #9db59d;
+  border-radius: .45rem;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background: #d8ebd8;
+}
+
+.boton-mini {
+  padding: .35rem .65rem;
+  font-size: .82rem;
+}
+
+.enlace {
+  display: inline-block;
+  margin: .8rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  padding: 1.5rem;
+  border: 1px solid #cce2cc;
+  border-radius: .7rem;
+  background: white;
+}
+
+.numero {
+  color: #2f943c;
+  font-weight: bold;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  padding-top: .5rem;
+}
+
+/* PANEL MULTIMODAL DE VOZ */
+.panel-voz {
+  background: white;
+  border: 1px solid #b8d4b8;
+  border-radius: .6rem;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.panel-voz-controles {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.boton-voz {
+  background: #1c2d22;
+  color: white;
+  border: none;
+  padding: .7rem 1.1rem;
+  border-radius: .45rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.boton-voz:hover {
+  background: #2f943c;
+}
+
+.boton-voz.escuchando {
+  background: #c62828;
+  animation: pulso-voz 1.2s infinite;
+}
+
+@keyframes pulso-voz {
+  0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); }
+}
+
+.estado-voz {
+  font-size: .95rem;
+  color: #2d4435;
+  font-weight: bold;
+}
+
+.transcripcion-caja {
+  margin-top: .8rem;
+  padding-top: .8rem;
+  border-top: 1px dashed #b8d4b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.transcripcion-caja[hidden] {
+  display: none;
+}
+
+.texto-transcrito {
+  margin: 0;
+  font-size: .92rem;
+}
+
+.acciones-recuperacion {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+/* ORIENTADOR DE RUTAS */
+.orientador {
+  border: 1px solid #b8d4b8;
+  border-radius: .6rem;
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 .5rem;
+  color: #1c2d22;
+}
+
+.orientador>label {
+  display: inline-block;
+  margin: .4rem 1rem .4rem 0;
+  padding: .4rem .7rem;
+  cursor: pointer;
+  color: #1c2d22;
+}
+
+.orientador>input:checked+label {
+  background: #2f943c;
+  color: white;
+  border-radius: .3rem;
+}
+
+.resultados {
+  background: white;
+  padding: 1.5rem;
+  border-radius: .5rem;
+  margin-top: 1rem;
+}
+
+.respuesta {
+  display: none;
+}
+
+#mochila:checked~.resultados .mochila,
+#libreta:checked~.resultados .libreta,
+#abrigo:checked~.resultados .abrigo {
+  display: block;
+}
+
+/* Indicador de Ocupación / Aforo */
+.ocupacion {
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: .5rem .8rem;
+  border-radius: .4rem;
+  margin-top: .8rem;
+  display: inline-block;
+}
+
+.ocupacion.disponible {
+  background: #e5f4e5;
+  color: #1b5e20;
+  border: 1px solid #cce2cc;
+}
+
+.ocupacion.moderado {
+  background: #fff8e1;
+  color: #8d4900;
+  border: 1px solid #ffe082;
+}
+
+.ocupacion.lleno {
+  background: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ffcdd2;
+}
+
+/* ALERTA EXPLICABLE DE IA */
+.alerta-ia {
+  margin: 1rem 0 1.2rem;
+  padding: 1rem;
+  background: #f0f9f1;
+  border-left: 4px solid #2f943c;
+  border-radius: .4rem;
+}
+
+.alerta-ia p {
+  margin: 0 0 .8rem;
+  font-size: .95rem;
+}
+
+.alerta-ia-botones {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+/* FORMULARIO */
+.formulario {
+  display: grid;
+  gap: .6rem;
+  background: white;
+  border: 1px solid #cce2cc;
+  padding: 1.5rem;
+  border-radius: .7rem;
+}
+
+.formulario>label,
+.campo-con-voz>label {
+  font-weight: bold;
+  color: #1c2d22;
+}
+
+.campo-con-voz {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: .7rem;
+  border: 1px solid #9db59d;
+  border-radius: .3rem;
+  background: white;
+  color: #1c2d22;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #2f943c;
+}
+
+/* TARJETA DE CONFIRMACIÓN DINÁMICA */
+.tarjeta-resumen-viaje {
+  background: white;
+  border: 2px solid #2f943c;
+  border-radius: .7rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.tarjeta-resumen-viaje h2 {
+  font-size: 1.4rem;
+  margin-bottom: .6rem;
+}
+
+.pie {
+  background: #17251a;
+  color: white;
+  padding: 2rem 0;
+}
+
+.pie p,
+.pie a {
+  color: white;
+}
+
+.redes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: .8rem 0;
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+/* Botones de Cabecera */
+.boton-contraste {
+  background: #1c2d22;
+  color: white;
+  border: 1px solid #cce2cc;
+  padding: .4rem .7rem;
+  font-weight: bold;
+  font-size: 0.85rem;
+  border-radius: .4rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.boton-contraste:hover {
+  background: #2f943c;
+}
+
+.boton-hamburguesa {
+  display: none;
+  background: transparent;
+  border: 2px solid #2f943c;
+  color: #2f943c;
+  padding: .4rem .7rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-radius: .4rem;
+  cursor: pointer;
+  align-items: center;
+  gap: .4rem;
+}
+
+.boton-hamburguesa:hover {
+  background: #d8ebd8;
+}
+
+.boton-hamburguesa::before {
+  content: "☰";
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* ASISTENTE CONVERSACIONAL FLOTANTE */
+.asistente-contenedor {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 200;
+}
+
+.asistente-fab {
+  background: #1c2d22;
+  color: white;
+  border: 2px solid #2f943c;
+  padding: .85rem 1.2rem;
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.asistente-fab:hover {
+  background: #2f943c;
+}
+
+.asistente-ventana {
+  position: absolute;
+  bottom: 3.6rem;
+  right: 0;
+  width: min(350px, 90vw);
+  background: white;
+  border: 2px solid #2f943c;
+  border-radius: .8rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.asistente-ventana[hidden] {
+  display: none;
+}
+
+.asistente-cabecera {
+  background: #1c2d22;
+  color: white;
+  padding: .8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.asistente-cabecera button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.asistente-mensajes {
+  padding: .9rem;
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  background: #f4f8f4;
+}
+
+.mensaje-ia,
+.mensaje-usuario {
+  padding: .65rem .85rem;
+  border-radius: .6rem;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.mensaje-ia {
+  background: white;
+  border: 1px solid #cce2cc;
+  align-self: flex-start;
+}
+
+.mensaje-usuario {
+  background: #2f943c;
+  color: white;
+  align-self: flex-end;
+}
+
+.asistente-sugerencias {
+  padding: .5rem .8rem;
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  background: white;
+  border-top: 1px solid #e5f0e5;
+}
+
+.chip-pregunta {
+  background: #e5f0e5;
+  color: #1c2d22;
+  border: 1px solid #b8d4b8;
+  border-radius: 1rem;
+  padding: .3rem .65rem;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.chip-pregunta:hover {
+  background: #cce2cc;
+}
+
+.asistente-form {
+  display: flex;
+  gap: .4rem;
+  padding: .6rem .8rem;
+  background: white;
+  border-top: 1px solid #cce2cc;
+}
+
+.asistente-form input {
+  padding: .5rem;
+  font-size: .9rem;
+}
+
+.asistente-form .boton {
+  padding: .5rem .85rem;
+}
+
+/* ==========================================
+   ESTILOS DE MODO ALTO CONTRASTE (ACCESIBILIDAD)
+   ========================================== */
+body.alto-contraste {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.alto-contraste p,
+body.alto-contraste span,
+body.alto-contraste label,
+body.alto-contraste legend,
+body.alto-contraste li {
+  color: #ffffff !important;
+}
+
+body.alto-contraste .cabecera,
+body.alto-contraste .fondo,
+body.alto-contraste .tarjeta,
+body.alto-contraste .resultados,
+body.alto-contraste .formulario,
+body.alto-contraste .panel-voz,
+body.alto-contraste .alerta-ia,
+body.alto-contraste .tarjeta-resumen-viaje,
+body.alto-contraste .asistente-ventana,
+body.alto-contraste .asistente-mensajes,
+body.alto-contraste .mensaje-ia,
+body.alto-contraste .asistente-sugerencias,
+body.alto-contraste .asistente-form,
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea,
+body.alto-contraste .submenu {
+  background: #121212 !important;
+  color: #ffffff !important;
+  border-color: #ffff00 !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste a,
+body.alto-contraste .etiqueta,
+body.alto-contraste .numero {
+  color: #ffff00 !important;
+}
+
+body.alto-contraste .boton,
+body.alto-contraste .boton-voz,
+body.alto-contraste .boton-hamburguesa,
+body.alto-contraste .boton-contraste,
+body.alto-contraste .asistente-fab,
+body.alto-contraste .chip-pregunta {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border-color: #ffff00 !important;
+  font-weight: bold;
+}
+
+body.alto-contraste .boton-secundario {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
+}
+
+/* TABLET (900px o menos) */
+@media (max-width: 900px) {
+  .barra {
+    gap: .4rem;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* CELULAR (600px o menos) */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .dos-columnas,
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .dos-columnas {
+    gap: 1.5rem;
+  }
+
+  .hero,
+  .seccion {
+    padding-top: 2.2rem;
+    padding-bottom: 2.2rem;
+  }
+
+  #navegacion[hidden] {
+    display: none !important;
+  }
+
+  .boton-hamburguesa {
+    display: inline-flex;
+  }
+
+  .barra nav {
+    width: 100%;
+  }
+
+  .menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .3rem;
+  }
+
+  .menu a,
+  summary {
+    padding: .65rem .8rem;
+    font-size: 1rem;
+  }
+
+  .submenu {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    border: none;
+    background: #e5f0e5;
+    margin-top: .3rem;
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: 190px;
+  }
+}
+
+@media (min-width: 601px) {
+  .boton-hamburguesa {
+    display: none !important;
+  }
+  
+  #navegacion {
+    display: block !important;
+  }
+}
+
+/* Detalles naturales y tipografía */
+.postal {
+  background: #fff;
+  padding: .8rem;
+  border: 1px solid #cce2cc;
+  border-radius: 2rem 1rem 2.8rem 1rem;
+  box-shadow: 8px 10px 0 #d2e6d2;
+}
+
+.postal figcaption {
+  padding: .6rem .5rem .2rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #1c2d22;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+.tarjeta:nth-child(2) {
+  background: #e5f4e5;
+  border-radius: 1.5rem .6rem 1.5rem .6rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.saltar {
+  position: absolute;
+  left: -9999px;
+}
+
+.saltar:focus {
+  position: static;
+  display: inline-block;
+  padding: .5rem 1rem;
+  background: #2f943c;
+  color: white;
+}
